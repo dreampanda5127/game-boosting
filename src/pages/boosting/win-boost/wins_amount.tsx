@@ -1,7 +1,11 @@
 import { RangeSlider } from "flowbite-react";
 import classNames from "../../../consts/classNames";
+import { useDispatch, useSelector } from "react-redux";
+import { setWinMatch } from "../../../redux/slice/boostSlice";
 
 const WinsAmount = () => {
+  const win_match = useSelector((d: any) => d.boost?.win_match);
+  const dispatch = useDispatch();
   return (
     <div className=" rounded-lg border p-4  border-indigo-800">
       <div className="flex justify-start items-center gap-4">
@@ -22,7 +26,15 @@ const WinsAmount = () => {
         </div>
       </div>
       <div className="border-t border-indigo-800 pt-4 mt-4">
-        <RangeSlider id="lg-range" color="info" sizing="lg" />
+        <RangeSlider
+          id="lg-range"
+          color="info"
+          sizing="lg"
+          max={5}
+          step={1}
+          value={win_match}
+          onChange={(event: any) => dispatch(setWinMatch(event.target.value))}
+        />
       </div>
     </div>
   );

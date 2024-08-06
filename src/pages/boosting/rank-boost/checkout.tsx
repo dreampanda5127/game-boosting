@@ -2,6 +2,7 @@ import { ToggleSwitch } from "flowbite-react";
 import { useState } from "react";
 import { FaArrowRight, FaTimes, FaTimesCircle } from "react-icons/fa";
 import classNames from "../../../consts/classNames";
+import { useSelector } from "react-redux";
 
 const Checkout = () => {
   const [checked, setChecked] = useState(false);
@@ -12,6 +13,9 @@ const Checkout = () => {
   const [priority, setPriority] = useState(false);
   const [stream, setStream] = useState(false);
   let timeout: any = null;
+
+  const current_rank = useSelector((d: any) => d.boost?.current_rank);
+  const desired_rank = useSelector((d: any) => d.boost?.desired_rank);
 
   const handleChange = (event: any) => {
     switch (event.target.name) {
@@ -42,21 +46,25 @@ const Checkout = () => {
       <div className="border-t border-b border-indigo-800 py-4">
         <div className="flex justify-center items-center gap-6">
           <div className="flex items-center gap-1">
-            <img
-              className="w-6"
-              src="/images/boosting/icon/Gold.webp"
-              alt="ICO"
-            />{" "}
-            Gold IV
+            {current_rank && (
+              <img
+                className="w-6"
+                src={current_rank?.material?.url}
+                alt="ICO"
+              />
+            )}
+            Gold {current_rank?.rank?.mark}
           </div>
           <FaArrowRight />
           <div className="flex items-center gap-1">
-            <img
-              className="w-6"
-              src="/images/boosting/icon/Gold.webp"
-              alt="ICO"
-            />{" "}
-            Gold III
+            {desired_rank && (
+              <img
+                className="w-6"
+                src={desired_rank?.material?.url}
+                alt="ICO"
+              />
+            )}
+            Gold {desired_rank?.rank?.mark}
           </div>
         </div>
       </div>
